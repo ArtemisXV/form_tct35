@@ -1,6 +1,6 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-
 export default function Index() {
   const [count, setCount] = useState(0);
 
@@ -21,6 +21,12 @@ export default function Index() {
                     <Text style={styles.button_label}> Reset </Text>
                 </TouchableOpacity>
             </View>
+            <Link href="/arith" style={styles.button}>
+                <Text style={styles.button_label}> Go to Arithmetic </Text>
+            </Link>
+        <Link href="/form" style={styles.button}>
+                <Text style={styles.button_label}> Go to Form </Text>
+            </Link>
         </View>
   
   );
