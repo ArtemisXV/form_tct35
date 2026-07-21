@@ -42,70 +42,98 @@ export default function Form() {
                     showsVerticalScrollIndicator={false}
                 >
                     <View style={styles.glassCard}>
-                        <Text style={styles.headerTitle}>User Details</Text>
-
+                        
                         <View style={styles.displayCard}>
-                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Name:</Text> {data.name}</Text>
-                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Gender:</Text> {data.gender}</Text>
-                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Dept:</Text> {data.dept}</Text>
-                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Comment:</Text> {data.comment}</Text>
+                            <View style={styles.summaryHeader}>
+                                <Ionicons name="finger-print-outline" size={20} color="#007bff" />
+                                <Text style={styles.summaryTitle}>Live Preview</Text>
+                            </View>
+                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Name:</Text> {data.name || '-'}</Text>
+                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Gender:</Text> {data.gender || '-'}</Text>
+                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Dept:</Text> {data.dept || '-'}</Text>
+                            <Text style={styles.displayText}><Text style={styles.boldBlue}>Comment:</Text> {data.comment || '-'}</Text>
                             <Text style={styles.displayText}><Text style={styles.boldBlue}>Agree:</Text> {data.isAgree ? 'Yes' : 'No'}</Text>
                         </View>
 
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>Name</Text>
+                            <View style={styles.labelRow}>
+                                <Ionicons name="person-outline" size={18} color="#007bff" />
+                                <Text style={styles.label}>Full Name</Text>
+                            </View>
                             <TextInput 
-                                style={styles.input}
+                                style={styles.modernInput}
                                 value={data.name}
                                 onChangeText={(text) => setData({ ...data, name: text })}
-                                placeholder='Enter Your Name'
+                                placeholder='Enter your full name'
+                                placeholderTextColor="#999"
                             />
                         </View>
 
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>Gender</Text>
-                            <RadioButton.Group value={data.gender} onValueChange={value => setData({ ...data, gender: value })}>
-                                <View style={styles.radioRow}>
-                                    <View style={styles.radioItem}>
-                                        <RadioButton value="Male" color="#007bff" uncheckedColor="#bce3ff" />
-                                        <Text style={styles.radioText}>Male</Text>
-                                    </View>
-                                    <View style={styles.radioItem}>
-                                        <RadioButton value="Female" color="#007bff" uncheckedColor="#bce3ff" />
-                                        <Text style={styles.radioText}>Female</Text>
-                                    </View>
-                                </View>
-                            </RadioButton.Group>
+                            <View style={styles.labelRow}>
+                                <Ionicons name="people-outline" size={18} color="#007bff" />
+                                <Text style={styles.label}>Gender</Text>
+                            </View>
+                            <View style={styles.radioRow}>
+                                <TouchableOpacity 
+                                    style={[styles.radioBox, data.gender === 'Male' && styles.radioBoxActive]} 
+                                    onPress={() => setData({ ...data, gender: 'Male' })}
+                                    activeOpacity={0.7}
+                                >
+                                    <RadioButton value="Male" status={data.gender === 'Male' ? 'checked' : 'unchecked'} onPress={() => setData({ ...data, gender: 'Male' })} color="#007bff" />
+                                    <Text style={[styles.radioText, data.gender === 'Male' && styles.radioTextActive]}>Male</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity 
+                                    style={[styles.radioBox, data.gender === 'Female' && styles.radioBoxActive]} 
+                                    onPress={() => setData({ ...data, gender: 'Female' })}
+                                    activeOpacity={0.7}
+                                >
+                                    <RadioButton value="Female" status={data.gender === 'Female' ? 'checked' : 'unchecked'} onPress={() => setData({ ...data, gender: 'Female' })} color="#007bff" />
+                                    <Text style={[styles.radioText, data.gender === 'Female' && styles.radioTextActive]}>Female</Text>
+                                </TouchableOpacity>
+                            </View>
                         </View>
 
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>Department</Text>
+                            <View style={styles.labelRow}>
+                                <Ionicons name="business-outline" size={18} color="#007bff" />
+                                <Text style={styles.label}>Department</Text>
+                            </View>
                             <Dropdown 
-                                style={styles.dropdown}
+                                style={styles.modernDropdown}
                                 containerStyle={styles.dropdownContainer}
                                 data={depts}
-                                maxHeight={300}
+                                maxHeight={250}
                                 labelField="label"
                                 valueField="value"
-                                placeholder="Select Department"
+                                placeholder="Select your department"
+                                placeholderStyle={{ color: '#999', fontSize: 15 }}
+                                selectedTextStyle={{ color: '#333', fontSize: 15 }}
                                 onChange={item => setData({ ...data, dept: item.value })}
                                 value={data.dept}
                             />
                         </View>
 
                         <View style={styles.inputGroup}>
-                            <Text style={styles.label}>Comment</Text>
+                            <View style={styles.labelRow}>
+                                <Ionicons name="chatbubble-ellipses-outline" size={18} color="#007bff" />
+                                <Text style={styles.label}>Additional Comments</Text>
+                            </View>
                             <TextInput 
-                                style={styles.comment}
+                                style={styles.modernComment}
                                 multiline
                                 value={data.comment}
                                 onChangeText={(text) => setData({ ...data, comment: text })}
-                                placeholder='Enter Your Comment'
+                                placeholder='Type your message here...'
+                                placeholderTextColor="#999"
                             />
                         </View>
-
-                        <View style={styles.switchContainer}>
-                            <Text style={styles.switchLabel}>Do you agree?</Text>
+                        <View style={styles.switchCard}>
+                            <View style={styles.switchTextCol}>
+                                <Text style={styles.switchLabel}>Terms & Conditions</Text>
+                                <Text style={styles.switchSubLabel}>Do you agree to our policy?</Text>
+                            </View>
                             <Switch 
                                 trackColor={{ true: '#bce3ff', false: '#e0e0e0' }}
                                 thumbColor={data.isAgree ? '#007bff' : '#f4f3f4'}
@@ -152,23 +180,37 @@ const styles = StyleSheet.create({
     scrollContent: { flexGrow: 1, paddingBottom: 120, alignItems: 'center' },
     bgCircle1: { position: 'absolute', top: '5%', left: '-15%', width: 250, height: 250, borderRadius: 125, backgroundColor: '#bce3ff' },
     bgCircle2: { position: 'absolute', bottom: '10%', right: '-10%', width: 300, height: 300, borderRadius: 150, backgroundColor: '#9dd2fe' },
-    glassCard: { width: '90%', backgroundColor: 'rgba(255, 255, 255, 0.85)', borderRadius: 25, padding: 25, borderWidth: 1.5, borderColor: '#FFF', shadowColor: '#0055a4', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 5 },
-    headerTitle: { fontSize: 24, fontWeight: 'bold', color: '#003366', textAlign: 'center', marginBottom: 20 },
-    displayCard: { backgroundColor: '#FFF', borderRadius: 15, padding: 18, marginBottom: 25, borderWidth: 1, borderColor: '#d6eaff' },
-    displayText: { fontSize: 15, color: '#555', marginBottom: 6 },
-    boldBlue: { fontWeight: 'bold', color: '#007bff' },
-    inputGroup: { marginBottom: 20 },
-    label: { fontSize: 16, color: '#003366', fontWeight: 'bold', marginBottom: 8, paddingLeft: 5 },
-    input: { height: 50, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#bce3ff', borderRadius: 12, paddingHorizontal: 15, fontSize: 15, color: '#333' },
-    radioRow: { flexDirection: 'row', alignItems: 'center' },
-    radioItem: { flexDirection: 'row', alignItems: 'center', marginRight: 20 },
-    radioText: { fontSize: 15, color: '#555' },
-    dropdown: { height: 50, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#bce3ff', borderRadius: 12, paddingHorizontal: 15 },
-    dropdownContainer: { borderRadius: 12, borderColor: '#bce3ff' },
-    comment: { height: 100, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#bce3ff', borderRadius: 12, paddingHorizontal: 15, paddingTop: 15, fontSize: 15, textAlignVertical: 'top' },
-    switchContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF', padding: 15, borderRadius: 15, borderWidth: 1, borderColor: '#d6eaff', marginTop: 5 },
-    switchLabel: { fontSize: 16, color: '#003366', fontWeight: '600' },
-    bottomTabBar: { position: 'absolute', bottom: 35, flexDirection: 'row', width: width * 0.9, backgroundColor: 'rgba(255, 255, 255, 0.85)', borderRadius: 50, paddingVertical: 10, justifyContent: 'space-around', alignItems: 'center', borderWidth: 1, borderColor: '#FFF', elevation: 8 },
+    
+    glassCard: { width: '90%', backgroundColor: 'rgba(255, 255, 255, 0.65)', borderRadius: 30, padding: 25, borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.9)', shadowColor: '#0055a4', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 20, elevation: 5 },
+    
+    displayCard: { backgroundColor: 'rgba(255, 255, 255, 0.8)', borderRadius: 20, padding: 20, marginBottom: 30, borderWidth: 1, borderColor: '#FFF', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.05, shadowRadius: 8 },
+    summaryHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, borderBottomWidth: 1, borderBottomColor: '#e1f0ff', paddingBottom: 8 },
+    summaryTitle: { fontSize: 16, fontWeight: 'bold', color: '#007bff', marginLeft: 8 },
+    displayText: { fontSize: 14, color: '#555', marginBottom: 6 },
+    boldBlue: { fontWeight: 'bold', color: '#003366' },
+    
+    inputGroup: { marginBottom: 22 },
+    labelRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, paddingLeft: 4 },
+    label: { fontSize: 15, color: '#003366', fontWeight: 'bold', marginLeft: 6 },
+    modernInput: { height: 55, backgroundColor: 'rgba(255, 255, 255, 0.8)', borderWidth: 1, borderColor: '#FFF', borderRadius: 18, paddingHorizontal: 20, fontSize: 16, color: '#333' },
+    
+    radioRow: { flexDirection: 'row', justifyContent: 'space-between' },
+    radioBox: { flexDirection: 'row', alignItems: 'center', width: '48%', backgroundColor: 'rgba(255, 255, 255, 0.6)', borderWidth: 1, borderColor: '#FFF', borderRadius: 18, padding: 8 },
+    radioBoxActive: { backgroundColor: '#FFF', borderColor: '#bce3ff', shadowColor: '#0055a4', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
+    radioText: { fontSize: 15, color: '#666', fontWeight: '500' },
+    radioTextActive: { color: '#007bff', fontWeight: 'bold' },
+    
+    modernDropdown: { height: 55, backgroundColor: 'rgba(255, 255, 255, 0.8)', borderWidth: 1, borderColor: '#FFF', borderRadius: 18, paddingHorizontal: 20 },
+    dropdownContainer: { borderRadius: 15, borderColor: '#e1f0ff', overflow: 'hidden' },
+    
+    modernComment: { height: 110, backgroundColor: 'rgba(255, 255, 255, 0.8)', borderWidth: 1, borderColor: '#FFF', borderRadius: 18, paddingHorizontal: 20, paddingTop: 18, fontSize: 16, textAlignVertical: 'top' },
+    
+    switchCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(255, 255, 255, 0.8)', padding: 18, borderRadius: 20, borderWidth: 1, borderColor: '#FFF', marginTop: 10 },
+    switchTextCol: { flex: 1 },
+    switchLabel: { fontSize: 16, color: '#003366', fontWeight: 'bold' },
+    switchSubLabel: { fontSize: 12, color: '#888', marginTop: 2 },
+    
+    bottomTabBar: { position: 'absolute', bottom: 35, flexDirection: 'row', width: width * 0.9, backgroundColor: 'rgba(255, 255, 255, 0.9)', borderRadius: 50, paddingVertical: 10, justifyContent: 'space-around', alignItems: 'center', borderWidth: 1, borderColor: '#FFF', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.08, shadowRadius: 10, elevation: 8 },
     tabItem: { alignItems: 'center', justifyContent: 'center', width: 70 },
     activeIconBg: { backgroundColor: '#e1f0ff', padding: 8, borderRadius: 15, marginBottom: 2 },
     tabText: { fontSize: 12, color: '#666', marginTop: 4, fontWeight: '500' },
